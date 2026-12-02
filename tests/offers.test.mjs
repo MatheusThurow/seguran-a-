@@ -9,12 +9,12 @@ const cases=[['under_18','PlayStation 5 (PS5)'],['18_29','Fritadeira elétrica (
 test('cada faixa recebe exclusivamente seu produto no anúncio, loja e pedido',()=>{
  const source=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
  const helpers=source.slice(source.indexOf('function offer()'),source.indexOf('const guide='));
- const screens=source.slice(source.indexOf('const screens='),source.indexOf('function openPanel('));
+ const screens=source.slice(source.indexOf('const screens='),source.indexOf('let nextLevel='));
  for(const [ageGroup,name] of cases){
   const product=offerForAgeGroup(ageGroup);
   assert.equal(product.name,name);
   assert.ok(existsSync(new URL('../'+product.image,import.meta.url)));
-  const context=vm.createContext({offerForAgeGroup,risks,session:{data:{events:[{name:'faixa_etaria',ageGroup}]}},button:()=>'',shippingAddress:null});
+  const context=vm.createContext({offerForAgeGroup,risks,session:{data:{level:'easy',mode:'full',events:[{name:'faixa_etaria',ageGroup}]}},button:()=>'',shippingAddress:null});
   vm.runInContext(helpers+screens+';globalThis.html=[screens.ad(),screens.store(),screens.checkout()];globalThis.details=offerRisks();',context);
   for(const html of context.html){
    assert.ok(html.includes(name));

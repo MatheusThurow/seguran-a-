@@ -1,7 +1,8 @@
 import {getFirebaseApp} from './firebase-app.js';
 import {analyticsConfig} from './analytics-config.js';
 // O carregamento assíncrono mantém a atividade disponível se Analytics for bloqueado.
-const ready=(async()=>{
+let ready;
+async function initialize(){
  try{
   const [appSDK,analyticsSDK]=await Promise.all([
    import('https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js'),
@@ -12,8 +13,9 @@ const ready=(async()=>{
   const analytics=analyticsSDK.initializeAnalytics(app,{config:{allow_google_signals:false,allow_ad_personalization_signals:false,debug_mode:analyticsConfig.debug}});
   return {analytics,logEvent:analyticsSDK.logEvent};
  }catch(error){console.warn('Firebase Analytics indisponível. A atividade continua.',error.code||error.name);return null}
-})();
+}
 export function track(name,params={}){
+ ready??=initialize();
  void ready.then(client=>{if(client)client.logEvent(client.analytics,name,params)}).catch(()=>{});
 }
 export function trackActivity(event,data){

@@ -1,0 +1,18 @@
+{
+  "timer": "Oferta encerrada. Você pode continuar a atividade.",
+  "panelBottom": {
+    "scrollTop": 408,
+    "scrollHeight": 891,
+    "clientHeight": 483,
+    "closeVisible": false
+  },
+  "buyAfterZero": "Confira antes de decidir.",
+  "focus": {
+    "outline": "rgb(255, 255, 255) none 3px",
+    "offset": "0px"
+  },
+  "cssExploration": {
+    "method": "CSS exploratório; NÃO equivale a ampliação de texto do navegador (herança cumulativa)",
+    "width": 2254
+  }
+}

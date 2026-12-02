@@ -1,13 +1,17 @@
 rules_version = '2';
 service cloud.firestore {
  match /databases/{database}/documents {
-  function isAdmin(){return request.auth != null && exists(/databases/$(database)/documents/administradores/$(request.auth.uid));}
   match /administradores/{uid} {allow read, write: if false;}
+  match /resultados_mensais/{month} {
+   allow read: if true;
+   allow write: if false;
+  }
   match /participacoes/{documentId} {
    function ownsPath(){return request.auth != null && documentId.matches(request.auth.uid + '_[a-f0-9-]{36}');}
    function validAnswers(a){return a is list && a.size()==3 && a[0] in [0,1,2] && a[1] in [0,1,2] && a[2] in [0,1,2];}
-   allow get: if true;
-   allow list: if true;
+   // A transação de reenvio consulta somente a sessão do próprio UID anônimo.
+   allow get: if ownsPath();
+   allow list: if false;
    allow create: if ownsPath()
     && request.resource.data.keys().hasAll(['id','version','pre_answers','pre_score','post_answers','post_score','outcome','analysis_ms','events','uid','created_at'])
     && request.resource.data.keys().hasOnly(['id','version','pre_answers','pre_score','post_answers','post_score','outcome','analysis_ms','events','uid','created_at'])

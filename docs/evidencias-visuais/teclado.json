@@ -1,0 +1,49 @@
+{
+  "focus": {
+    "tag": "BUTTON",
+    "text": "Começar a experiência",
+    "outline": "rgb(128, 82, 0) solid 4px"
+  },
+  "tabs": [
+    {
+      "tag": "BODY",
+      "id": "",
+      "inPanel": false
+    },
+    {
+      "tag": "DIALOG",
+      "id": "panel",
+      "inPanel": true
+    },
+    {
+      "tag": "BUTTON",
+      "id": "close-panel",
+      "inPanel": true
+    },
+    {
+      "tag": "BODY",
+      "id": "",
+      "inPanel": false
+    },
+    {
+      "tag": "DIALOG",
+      "id": "panel",
+      "inPanel": true
+    },
+    {
+      "tag": "BUTTON",
+      "id": "close-panel",
+      "inPanel": true
+    },
+    {
+      "tag": "BODY",
+      "id": "",
+      "inPanel": false
+    },
+    {
+      "tag": "DIALOG",
+      "id": "panel",
+      "inPanel": true
+    }
+  ]
+}

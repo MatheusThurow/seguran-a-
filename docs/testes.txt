@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: T04.2, T09.1: ambos os quizzes pontuam de 0 a 3 e têm gabarito único
+ok 1 - T04.2, T09.1: ambos os quizzes pontuam de 0 a 3 e têm gabarito único
+  ---
+  duration_ms: 2.5592
+  type: 'test'
+  ...
+# Subtest: T07.2: limiar do primeiro clique 14,9 / 15 / 15,1 segundos
+ok 2 - T07.2: limiar do primeiro clique 14,9 / 15 / 15,1 segundos
+  ---
+  duration_ms: 0.7643
+  type: 'test'
+  ...
+# Subtest: T07.4: aba oculta descontada e decisão encerra relógio
+ok 3 - T07.4: aba oculta descontada e decisão encerra relógio
+  ---
+  duration_ms: 0.6372
+  type: 'test'
+  ...
+# Subtest: T07.3: PIX só na confirmação; desistência explícita
+ok 4 - T07.3: PIX só na confirmação; desistência explícita
+  ---
+  duration_ms: 0.3103
+  type: 'test'
+  ...
+# Subtest: T07.1, T07.5: eventos únicos, etapas e sessão nova limpa
+ok 5 - T07.1, T07.5: eventos únicos, etapas e sessão nova limpa
+  ---
+  duration_ms: 0.5892
+  type: 'test'
+  ...
+# Subtest: T09.2: respostas preservadas, comparação melhora/empate/queda
+ok 6 - T09.2: respostas preservadas, comparação melhora/empate/queda
+  ---
+  duration_ms: 0.2632
+  type: 'test'
+  ...
+# Subtest: T01: objetivos equivalentes, sete riscos; cartão sem dados de sessão
+ok 7 - T01: objetivos equivalentes, sete riscos; cartão sem dados de sessão
+  ---
+  duration_ms: 0.7056
+  type: 'test'
+  ...
+# Subtest: T07.4: começar com aba oculta não conta tempo; desistência no anúncio = zero
+ok 8 - T07.4: começar com aba oculta não conta tempo; desistência no anúncio = zero
+  ---
+  duration_ms: 0.1046
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 195.42

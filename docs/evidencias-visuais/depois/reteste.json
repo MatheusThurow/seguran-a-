@@ -1,0 +1,1542 @@
+{
+  "browser": "154.0.8037.98",
+  "cssSha256": "8da7b5e1da25e1181c3ff968ec3a9f750df0029abc83ce5cd53d09236730efa6",
+  "results": [
+    {
+      "width": 320,
+      "height": 568,
+      "name": "anuncio-dicas",
+      "close": {
+        "top": 143.1875,
+        "bottom": 199.984375,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 42.59375,
+        "bottom": 525.390625
+      },
+      "body": {
+        "scrollTop": 425,
+        "scrollHeight": 716,
+        "clientHeight": 291
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "name": "loja-dicas",
+      "close": {
+        "top": 143.1875,
+        "bottom": 199.984375,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 42.59375,
+        "bottom": 525.390625
+      },
+      "body": {
+        "scrollTop": 425,
+        "scrollHeight": 716,
+        "clientHeight": 291
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "name": "url",
+      "close": {
+        "top": 199.90625,
+        "bottom": 256.703125,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 99.3125,
+        "bottom": 468.6875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 178,
+        "clientHeight": 178
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "name": "preco",
+      "close": {
+        "top": 228.703125,
+        "bottom": 285.5,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 128.109375,
+        "bottom": 439.890625
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 120,
+        "clientHeight": 120
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "name": "avaliacoes",
+      "close": {
+        "top": 171.109375,
+        "bottom": 227.90625,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 70.515625,
+        "bottom": 497.484375
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 236,
+        "clientHeight": 236
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "name": "empresa",
+      "close": {
+        "top": 139.8125,
+        "bottom": 196.609375,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 73.015625,
+        "bottom": 494.984375
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 264,
+        "clientHeight": 264
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "name": "urgencia",
+      "close": {
+        "top": 197.40625,
+        "bottom": 254.203125,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 130.609375,
+        "bottom": 437.390625
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 149,
+        "clientHeight": 149
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "name": "checkout-dicas",
+      "close": {
+        "top": 143.1875,
+        "bottom": 199.984375,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 42.59375,
+        "bottom": 525.390625
+      },
+      "body": {
+        "scrollTop": 425,
+        "scrollHeight": 716,
+        "clientHeight": 291
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "name": "destinatario",
+      "close": {
+        "top": 188,
+        "bottom": 244.796875,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 53.609375,
+        "bottom": 514.375
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 236,
+        "clientHeight": 236
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "name": "pagamento",
+      "close": {
+        "top": 185.5,
+        "bottom": 242.296875,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 84.90625,
+        "bottom": 483.078125
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 207,
+        "clientHeight": 207
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "contrast": {
+        "header": {
+          "color": "rgb(59, 79, 72)",
+          "background": "rgb(245, 245, 239)",
+          "ratio": 8.002675830600147
+        },
+        "disabled": {
+          "color": "rgb(59, 79, 72)",
+          "background": "rgb(232, 236, 232)",
+          "ratio": 7.337403541523949
+        }
+      }
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "name": "anuncio-dicas",
+      "close": {
+        "top": 116.828125,
+        "bottom": 173.625,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 50.03125,
+        "bottom": 616.96875
+      },
+      "body": {
+        "scrollTop": 127,
+        "scrollHeight": 536,
+        "clientHeight": 409
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "name": "loja-dicas",
+      "close": {
+        "top": 116.828125,
+        "bottom": 173.625,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 50.03125,
+        "bottom": 616.96875
+      },
+      "body": {
+        "scrollTop": 127,
+        "scrollHeight": 536,
+        "clientHeight": 409
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "name": "url",
+      "close": {
+        "top": 263.796875,
+        "bottom": 320.59375,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 163.203125,
+        "bottom": 503.78125
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 149,
+        "clientHeight": 149
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "name": "preco",
+      "close": {
+        "top": 278.203125,
+        "bottom": 335,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 177.609375,
+        "bottom": 489.390625
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 120,
+        "clientHeight": 120
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "name": "avaliacoes",
+      "close": {
+        "top": 235,
+        "bottom": 291.796875,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 134.40625,
+        "bottom": 532.578125
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 207,
+        "clientHeight": 207
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "name": "empresa",
+      "close": {
+        "top": 218.109375,
+        "bottom": 274.90625,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 151.3125,
+        "bottom": 515.6875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 207,
+        "clientHeight": 207
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "name": "urgencia",
+      "close": {
+        "top": 261.296875,
+        "bottom": 318.09375,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 194.5,
+        "bottom": 472.484375
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 120,
+        "clientHeight": 120
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "name": "checkout-dicas",
+      "close": {
+        "top": 116.828125,
+        "bottom": 173.625,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 50.03125,
+        "bottom": 616.96875
+      },
+      "body": {
+        "scrollTop": 127,
+        "scrollHeight": 536,
+        "clientHeight": 409
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "name": "destinatario",
+      "close": {
+        "top": 249.40625,
+        "bottom": 306.203125,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 148.8125,
+        "bottom": 518.1875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 178,
+        "clientHeight": 178
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "name": "pagamento",
+      "close": {
+        "top": 263.796875,
+        "bottom": 320.59375,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 163.203125,
+        "bottom": 503.78125
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 149,
+        "clientHeight": 149
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "contrast": {
+        "header": {
+          "color": "rgb(59, 79, 72)",
+          "background": "rgb(245, 245, 239)",
+          "ratio": 8.002675830600147
+        },
+        "disabled": {
+          "color": "rgb(59, 79, 72)",
+          "background": "rgb(232, 236, 232)",
+          "ratio": 7.337403541523949
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "name": "anuncio-dicas",
+      "close": {
+        "top": 141.828125,
+        "bottom": 198.625,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 75.03125,
+        "bottom": 768.96875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 536,
+        "clientHeight": 536
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "name": "loja-dicas",
+      "close": {
+        "top": 141.828125,
+        "bottom": 198.625,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 75.03125,
+        "bottom": 768.96875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 536,
+        "clientHeight": 536
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "name": "url",
+      "close": {
+        "top": 352.296875,
+        "bottom": 409.09375,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 251.703125,
+        "bottom": 592.28125
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 149,
+        "clientHeight": 149
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "name": "preco",
+      "close": {
+        "top": 381.09375,
+        "bottom": 437.890625,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 280.5,
+        "bottom": 563.484375
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 92,
+        "clientHeight": 92
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "name": "avaliacoes",
+      "close": {
+        "top": 323.5,
+        "bottom": 380.296875,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 222.90625,
+        "bottom": 621.078125
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 207,
+        "clientHeight": 207
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "name": "empresa",
+      "close": {
+        "top": 306.609375,
+        "bottom": 363.40625,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 239.8125,
+        "bottom": 604.1875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 207,
+        "clientHeight": 207
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "name": "urgencia",
+      "close": {
+        "top": 349.796875,
+        "bottom": 406.59375,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 283,
+        "bottom": 560.984375
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 120,
+        "clientHeight": 120
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "name": "checkout-dicas",
+      "close": {
+        "top": 141.828125,
+        "bottom": 198.625,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 75.03125,
+        "bottom": 768.96875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 536,
+        "clientHeight": 536
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "name": "destinatario",
+      "close": {
+        "top": 337.90625,
+        "bottom": 394.703125,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 237.3125,
+        "bottom": 606.6875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 178,
+        "clientHeight": 178
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "name": "pagamento",
+      "close": {
+        "top": 352.296875,
+        "bottom": 409.09375,
+        "left": 39,
+        "right": 157.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 251.703125,
+        "bottom": 592.28125
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 149,
+        "clientHeight": 149
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "contrast": {
+        "header": {
+          "color": "rgb(59, 79, 72)",
+          "background": "rgb(245, 245, 239)",
+          "ratio": 8.002675830600147
+        },
+        "disabled": {
+          "color": "rgb(59, 79, 72)",
+          "background": "rgb(232, 236, 232)",
+          "ratio": 7.337403541523949
+        }
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "name": "anuncio-dicas",
+      "close": {
+        "top": 293.8125,
+        "bottom": 350.609375,
+        "left": 581.453125,
+        "right": 700,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 269.8125,
+        "bottom": 754.171875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 364,
+        "clientHeight": 364
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "name": "loja-dicas",
+      "close": {
+        "top": 293.8125,
+        "bottom": 350.609375,
+        "left": 581.453125,
+        "right": 700,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 269.8125,
+        "bottom": 754.171875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 364,
+        "clientHeight": 364
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "name": "url",
+      "close": {
+        "top": 429.796875,
+        "bottom": 486.59375,
+        "left": 581.453125,
+        "right": 700,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 405.796875,
+        "bottom": 618.1875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 92,
+        "clientHeight": 92
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "name": "preco",
+      "close": {
+        "top": 444.203125,
+        "bottom": 501,
+        "left": 581.453125,
+        "right": 700,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 420.203125,
+        "bottom": 603.796875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 63,
+        "clientHeight": 63
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "name": "avaliacoes",
+      "close": {
+        "top": 415.40625,
+        "bottom": 472.203125,
+        "left": 581.453125,
+        "right": 700,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 391.40625,
+        "bottom": 632.59375
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 120,
+        "clientHeight": 120
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "name": "empresa",
+      "close": {
+        "top": 415.40625,
+        "bottom": 472.203125,
+        "left": 581.453125,
+        "right": 700,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 391.40625,
+        "bottom": 632.59375
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 120,
+        "clientHeight": 120
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "name": "urgencia",
+      "close": {
+        "top": 429.796875,
+        "bottom": 486.59375,
+        "left": 581.453125,
+        "right": 700,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 405.796875,
+        "bottom": 618.1875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 92,
+        "clientHeight": 92
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "name": "checkout-dicas",
+      "close": {
+        "top": 293.8125,
+        "bottom": 350.609375,
+        "left": 581.453125,
+        "right": 700,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 269.8125,
+        "bottom": 754.171875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 364,
+        "clientHeight": 364
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "name": "destinatario",
+      "close": {
+        "top": 415.40625,
+        "bottom": 472.203125,
+        "left": 581.453125,
+        "right": 700,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 391.40625,
+        "bottom": 632.59375
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 120,
+        "clientHeight": 120
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "name": "pagamento",
+      "close": {
+        "top": 429.796875,
+        "bottom": 486.59375,
+        "left": 581.453125,
+        "right": 700,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 405.796875,
+        "bottom": 618.1875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 92,
+        "clientHeight": 92
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "contrast": {
+        "header": {
+          "color": "rgb(59, 79, 72)",
+          "background": "rgb(245, 245, 239)",
+          "ratio": 8.002675830600147
+        },
+        "disabled": {
+          "color": "rgb(59, 79, 72)",
+          "background": "rgb(232, 236, 232)",
+          "ratio": 7.337403541523949
+        }
+      }
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "name": "anuncio-dicas",
+      "close": {
+        "top": 165.8125,
+        "bottom": 222.609375,
+        "left": 880.453125,
+        "right": 999,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 141.8125,
+        "bottom": 626.171875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 364,
+        "clientHeight": 364
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "name": "loja-dicas",
+      "close": {
+        "top": 165.8125,
+        "bottom": 222.609375,
+        "left": 880.453125,
+        "right": 999,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 141.8125,
+        "bottom": 626.171875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 364,
+        "clientHeight": 364
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "name": "url",
+      "close": {
+        "top": 301.796875,
+        "bottom": 358.59375,
+        "left": 880.453125,
+        "right": 999,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 277.796875,
+        "bottom": 490.1875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 92,
+        "clientHeight": 92
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "name": "preco",
+      "close": {
+        "top": 316.203125,
+        "bottom": 373,
+        "left": 880.453125,
+        "right": 999,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 292.203125,
+        "bottom": 475.796875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 63,
+        "clientHeight": 63
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "name": "avaliacoes",
+      "close": {
+        "top": 287.40625,
+        "bottom": 344.203125,
+        "left": 880.453125,
+        "right": 999,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 263.40625,
+        "bottom": 504.59375
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 120,
+        "clientHeight": 120
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "name": "empresa",
+      "close": {
+        "top": 287.40625,
+        "bottom": 344.203125,
+        "left": 880.453125,
+        "right": 999,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 263.40625,
+        "bottom": 504.59375
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 120,
+        "clientHeight": 120
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "name": "urgencia",
+      "close": {
+        "top": 301.796875,
+        "bottom": 358.59375,
+        "left": 880.453125,
+        "right": 999,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 277.796875,
+        "bottom": 490.1875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 92,
+        "clientHeight": 92
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "name": "checkout-dicas",
+      "close": {
+        "top": 165.8125,
+        "bottom": 222.609375,
+        "left": 880.453125,
+        "right": 999,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 141.8125,
+        "bottom": 626.171875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 364,
+        "clientHeight": 364
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "name": "destinatario",
+      "close": {
+        "top": 287.40625,
+        "bottom": 344.203125,
+        "left": 880.453125,
+        "right": 999,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 263.40625,
+        "bottom": 504.59375
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 120,
+        "clientHeight": 120
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "name": "pagamento",
+      "close": {
+        "top": 301.796875,
+        "bottom": 358.59375,
+        "left": 880.453125,
+        "right": 999,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 277.796875,
+        "bottom": 490.1875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 92,
+        "clientHeight": 92
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "contrast": {
+        "header": {
+          "color": "rgb(59, 79, 72)",
+          "background": "rgb(245, 245, 239)",
+          "ratio": 8.002675830600147
+        },
+        "disabled": {
+          "color": "rgb(59, 79, 72)",
+          "background": "rgb(232, 236, 232)",
+          "ratio": 7.337403541523949
+        }
+      }
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "name": "anuncio-dicas",
+      "close": {
+        "top": 52.125,
+        "bottom": 108.921875,
+        "left": 503.453125,
+        "right": 622,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 28.125,
+        "bottom": 346.875
+      },
+      "body": {
+        "scrollTop": 166,
+        "scrollHeight": 364,
+        "clientHeight": 198
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "name": "loja-dicas",
+      "close": {
+        "top": 52.125,
+        "bottom": 108.921875,
+        "left": 503.453125,
+        "right": 622,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 28.125,
+        "bottom": 346.875
+      },
+      "body": {
+        "scrollTop": 166,
+        "scrollHeight": 364,
+        "clientHeight": 198
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "name": "url",
+      "close": {
+        "top": 129.703125,
+        "bottom": 186.5,
+        "left": 45,
+        "right": 163.546875,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 56.90625,
+        "bottom": 318.09375
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 92,
+        "clientHeight": 92
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "name": "preco",
+      "close": {
+        "top": 105.296875,
+        "bottom": 162.09375,
+        "left": 503.453125,
+        "right": 622,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 81.296875,
+        "bottom": 293.6875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 92,
+        "clientHeight": 92
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "name": "avaliacoes",
+      "close": {
+        "top": 90.90625,
+        "bottom": 147.703125,
+        "left": 503.453125,
+        "right": 622,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 66.90625,
+        "bottom": 308.09375
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 120,
+        "clientHeight": 120
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "name": "empresa",
+      "close": {
+        "top": 90.90625,
+        "bottom": 147.703125,
+        "left": 503.453125,
+        "right": 622,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 66.90625,
+        "bottom": 308.09375
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 120,
+        "clientHeight": 120
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "name": "urgencia",
+      "close": {
+        "top": 105.296875,
+        "bottom": 162.09375,
+        "left": 503.453125,
+        "right": 622,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 81.296875,
+        "bottom": 293.6875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 92,
+        "clientHeight": 92
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "name": "checkout-dicas",
+      "close": {
+        "top": 52.125,
+        "bottom": 108.921875,
+        "left": 503.453125,
+        "right": 622,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 28.125,
+        "bottom": 346.875
+      },
+      "body": {
+        "scrollTop": 166,
+        "scrollHeight": 364,
+        "clientHeight": 198
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "name": "destinatario",
+      "close": {
+        "top": 90.90625,
+        "bottom": 147.703125,
+        "left": 503.453125,
+        "right": 622,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 66.90625,
+        "bottom": 308.09375
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 120,
+        "clientHeight": 120
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "name": "pagamento",
+      "close": {
+        "top": 105.296875,
+        "bottom": 162.09375,
+        "left": 503.453125,
+        "right": 622,
+        "height": 56.796875
+      },
+      "dialog": {
+        "top": 81.296875,
+        "bottom": 293.6875
+      },
+      "body": {
+        "scrollTop": 0,
+        "scrollHeight": 92,
+        "clientHeight": 92
+      },
+      "overflow": false,
+      "closed": true,
+      "focusRestored": true
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "contrast": {
+        "header": {
+          "color": "rgb(59, 79, 72)",
+          "background": "rgb(245, 245, 239)",
+          "ratio": 8.002675830600147
+        },
+        "disabled": {
+          "color": "rgb(59, 79, 72)",
+          "background": "rgb(232, 236, 232)",
+          "ratio": 7.337403541523949
+        }
+      }
+    }
+  ]
+}

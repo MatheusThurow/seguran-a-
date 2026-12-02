@@ -1,0 +1,98 @@
+[
+  {
+    "color": "rgb(24, 60, 53)",
+    "background": "rgb(245, 245, 239)",
+    "target": 4.5,
+    "ratio": 11.05,
+    "pass": true,
+    "example": "Quiz final"
+  },
+  {
+    "color": "rgb(24, 60, 53)",
+    "background": "rgb(245, 245, 239)",
+    "target": 7,
+    "ratio": 11.05,
+    "pass": true,
+    "example": "Leve as dicas com você"
+  },
+  {
+    "color": "rgb(70, 91, 84)",
+    "background": "rgb(245, 245, 239)",
+    "target": 7,
+    "ratio": 6.65,
+    "pass": false,
+    "example": "Oficina de cidadania digital"
+  },
+  {
+    "color": "rgb(24, 60, 53)",
+    "background": "rgb(255, 255, 255)",
+    "target": 4.5,
+    "ratio": 12.09,
+    "pass": true,
+    "example": "Sua avaliação nesta sessão"
+  },
+  {
+    "color": "rgb(24, 60, 53)",
+    "background": "rgb(255, 255, 255)",
+    "target": 7,
+    "ratio": 12.09,
+    "pass": true,
+    "example": "Exclusividade do PIX e destinatário sem relação comprovada são sinais "
+  },
+  {
+    "color": "rgb(255, 255, 255)",
+    "background": "rgb(22, 76, 63)",
+    "target": 7,
+    "ratio": 9.81,
+    "pass": true,
+    "example": "Praticar novamente"
+  },
+  {
+    "color": "rgb(70, 91, 84)",
+    "background": "rgb(255, 255, 255)",
+    "target": 7,
+    "ratio": 7.28,
+    "pass": true,
+    "example": "Guia textual de apoio. O infográfico da equipe ainda não foi fornecido"
+  },
+  {
+    "color": "rgb(73, 64, 27)",
+    "background": "rgb(237, 233, 206)",
+    "target": 7,
+    "ratio": 8.44,
+    "pass": true,
+    "example": "Oferta relâmpago"
+  },
+  {
+    "color": "rgb(22, 76, 63)",
+    "background": "rgb(255, 255, 255)",
+    "target": 7,
+    "ratio": 9.81,
+    "pass": true,
+    "example": "Apagar registro local"
+  },
+  {
+    "color": "rgb(70, 91, 84)",
+    "background": "rgb(232, 236, 232)",
+    "target": 7,
+    "ratio": 6.1,
+    "pass": false,
+    "example": "Cartão indisponível"
+  },
+  {
+    "color": "rgb(24, 60, 53)",
+    "background": "rgb(229, 237, 223)",
+    "target": 4.5,
+    "ratio": 10.08,
+    "pass": true,
+    "example": "PARE • CONFIRA • COMPRE"
+  },
+  {
+    "color": "rgb(24, 60, 53)",
+    "background": "rgb(229, 237, 223)",
+    "target": 7,
+    "ratio": 10.08,
+    "pass": true,
+    "example": "Pare diante da pressa. Confira endereço oficial, dados da empresa, rep"
+  }
+]

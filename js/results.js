@@ -1,21 +1,80 @@
 import {getFirebaseApp} from './firebase-app.js';
-const $=id=>document.getElementById(id),status=$('status');let records=[],filtered=[],client;
+
+const $=id=>document.getElementById(id);
+const status=$('status');
 const number=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:2});
-const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const bar=(label,value,max,suffix='')=>'<div class="bar-row"><div class="bar-head"><span>'+escape(label)+'</span><strong>'+number(value)+suffix+'</strong></div><div class="track"><div class="fill" style="width:'+Math.max(0,Math.min(100,value/max*100))+'%"></div></div></div>';
-function renderPies(){
- if($('chart-type').value!=='pie')return;
- const groups={decisions:[['Interrompeu a compra',r=>r.outcome==='quit'],['Confirmou a compra',r=>r.outcome==='purchase']],learning:[['Acertou mais',r=>r.post_score>r.pre_score],['Manteve a nota',r=>r.post_score===r.pre_score],['Acertou menos',r=>r.post_score<r.pre_score]]};
- const colors=['#245f99','#bb570b','#687b36'];
- for(const [id,groupsList] of Object.entries(groups)){
-  const slices=groupsList.map(([label,test])=>({label,count:filtered.filter(test).length}));
-  const total=slices.reduce((sum,slice)=>sum+slice.count,0);let angle=0;
-  const gradient=slices.map((slice,i)=>{const start=angle;angle+=total?slice.count/total*360:0;return colors[i]+' '+start+'deg '+angle+'deg'}).join(',');
-  $(id).innerHTML=total?'<div class="pie-layout"><div class="pie" role="img" aria-label="'+escape(slices.map(slice=>slice.label+': '+number(slice.count/total*100)+'%').join('; '))+'" style="background:conic-gradient('+gradient+')"></div><ul class="pie-legend">'+slices.map((slice,i)=>'<li><span class="swatch" style="background:'+colors[i]+'"></span>'+escape(slice.label)+': <strong>'+number(slice.count/total*100)+'%</strong> ('+slice.count+')</li>').join('')+'</ul></div>':'<p>Nenhum resultado no período selecionado.</p>';
- }
+const signals={preco:'Preço',urgencia:'Urgência',url:'Endereço',empresa:'Identidade da empresa',avaliacoes:'Avaliações',pagamento:'Pagamento',destinatario:'Destinatário'};
+let records=[],filtered=[],loaded=false;
+
+function bar(label,value,max,suffix=''){
+ return `<div class="bar-row"><div class="bar-head"><span>${label}</span><strong>${number(value)}${suffix}</strong></div><div class="track"><div class="fill" style="width:${Math.max(0,Math.min(100,value/max*100))}%"></div></div></div>`;
 }
-function render(){filtered=records.filter(r=>{const date=r.created_at?.toDate();const day=date?[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-'):null;const age=r.events.find(e=>e.name==='faixa_etaria')?.age_group||'not_informed';return (!$('age-filter').value||age===$('age-filter').value)&&day&&(!$('from').value||day>=$('from').value)&&(!$('to').value||day<=$('to').value)});const n=filtered.length,avg=key=>n?filtered.reduce((s,r)=>s+r[key],0)/n:0,pct=count=>n?count/n*100:0;const pre=avg('pre_score'),post=avg('post_score');$('cards').innerHTML=[['Participações',n],['Média antes',number(pre)+' / 3'],['Média depois',number(post)+' / 3'],['Tempo médio',number(avg('analysis_ms')/1000)+' s']].map(([label,value])=>'<div class="metric"><span>'+label+'</span><strong>'+value+'</strong></div>').join('');$('scores').innerHTML=bar('Antes',pre,3)+bar('Depois',post,3);$('decisions').innerHTML=bar('Interrompeu a compra',pct(filtered.filter(r=>r.outcome==='quit').length),100,'%')+bar('Confirmou a compra',pct(filtered.filter(r=>r.outcome==='purchase').length),100,'%');$('learning').innerHTML=[['Acertou mais',(r)=>r.post_score>r.pre_score],['Manteve a nota',(r)=>r.post_score===r.pre_score],['Acertou menos',(r)=>r.post_score<r.pre_score]].map(([label,test])=>bar(label,pct(filtered.filter(test).length),100,'%')).join('');$('risks').innerHTML=[['Preço','preco'],['Urgência','urgencia'],['Endereço da loja','url'],['Empresa','empresa'],['Avaliações','avaliacoes'],['Pagamento','pagamento'],['Destinatário','destinatario']].map(([label,key])=>{const count=filtered.filter(r=>r.events.some(e=>e.name==='inspecionou_'+key)).length;return bar(label,pct(count),100,'%')+'<p class="risk-count">'+count+' de '+n+' participações abriram os detalhes.</p>'}).join('');const investigated=filtered.filter(r=>r.events.some(e=>e.name?.startsWith('inspecionou_')&&e.name!=='inspecionou_rodape')).length;$('risk-status').textContent=!n?'Não há participações no período selecionado.':!investigated?'Nenhuma das '+n+' participações abriu os detalhes dos sinais durante a simulação. Os 0% indicam ausência de abertura registrada.':investigated+' de '+n+' participações abriram pelo menos um sinal. Abrir os detalhes não comprova reconhecer o risco.';renderPies();const days={};filtered.forEach(r=>{const d=r.created_at.toDate().toLocaleDateString('pt-BR');days[d]=(days[d]||0)+1});$('days').innerHTML='<table><thead><tr><th>Data</th><th>Participações</th></tr></thead><tbody>'+Object.entries(days).map(([d,count])=>'<tr><td>'+d+'</td><td>'+count+'</td></tr>').join('')+'</tbody></table>';status.textContent=n+' participação(ões) no período. '+(!n?'Nenhum resultado encontrado.':'Atualizado às '+new Date().toLocaleTimeString('pt-BR'));}
-async function load(){status.textContent='Carregando resultados…';$('refresh').disabled=true;try{const {db,firestore}=client;const snapshot=await firestore.getDocs(firestore.collection(db,'participacoes'));records=snapshot.docs.map(d=>d.data()).filter(r=>Number.isFinite(r.pre_score)&&Number.isFinite(r.post_score)&&Array.isArray(r.events));render()}catch(error){status.textContent=error.code==='permission-denied'?'O banco ainda bloqueia a consulta pública. Publique o arquivo firestore.rules atualizado no Firebase para liberar os resultados sem login.':'Não foi possível carregar. Confira a conexão e tente novamente.'}finally{$('refresh').disabled=false}}
-$('age-filter').onchange=render;$('chart-type').onchange=render;$('refresh').onclick=load;$('from').onchange=render;$('to').onchange=render;$('export').onclick=()=>{const rows=[['data','nota_antes','nota_depois','decisao','tempo_segundos','faixa_etaria'],...filtered.map(r=>[r.created_at.toDate().toISOString(),r.pre_score,r.post_score,r.outcome,r.analysis_ms/1000,r.events.find(e=>e.name==='faixa_etaria')?.age_group||'not_informed'])];const blob=new Blob(['\uFEFF'+rows.map(r=>r.join(';')).join('\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='resultados-compras-seguras.csv';a.click();URL.revokeObjectURL(url)};
+function chart(id,slices,total){
+ const percent=count=>total?count/total*100:0;
+ if($('chart-type').value!=='pie'){
+  $(id).innerHTML=slices.map(([label,count])=>bar(label,percent(count),100,'%')).join('');
+  return;
+ }
+ if(!total){$(id).textContent='Nenhum grupo publicado no período.';return}
+ const colors=['#245f99','#bb570b','#687b36'];
+ let angle=0;
+ const gradient=slices.map(([,count],i)=>{
+  const start=angle;
+  angle+=percent(count)*3.6;
+  return `${colors[i]} ${start}deg ${angle}deg`;
+ }).join(',');
+ $(id).innerHTML=`<div class="pie-layout"><div class="pie" aria-hidden="true" style="background:conic-gradient(${gradient})"></div><ul class="pie-legend">${slices.map(([label,count],i)=>`<li><span class="swatch" style="background:${colors[i]}"></span>${label} <strong>${number(percent(count))}%</strong> (${count})</li>`).join('')}</ul></div>`;
+}
+function render(){
+ const from=$('from').value,to=$('to').value,age=$('age-filter').value;
+ filtered=records.filter(r=>(!from||r.month>=from)&&(!to||r.month<=to)&&(!age||r.age===age));
+ const sum=key=>filtered.reduce((total,r)=>total+r[key],0);
+ const n=sum('count');
+ const average=key=>n?sum(key)/n:0;
+ const pre=average('pre'),post=average('post');
+ $('cards').innerHTML=[['Participações',n],['Média antes',number(pre)+' / 3'],['Média depois',number(post)+' / 3'],['Tempo médio na loja',number(average('time')/1000)+' s']].map(([label,value])=>`<div class="metric"><span>${label}</span><strong>${value}</strong></div>`).join('');
+ $('scores').innerHTML=bar('Antes',pre,3)+bar('Depois',post,3);
+ chart('decisions',[['Interrompeu a oferta',sum('quit')],['Aceitou a oferta',n-sum('quit')]],n);
+ chart('learning',[['Acertou mais',sum('more')],['Manteve a nota',sum('equal')],['Acertou menos',sum('less')]],n);
+ $('risks').innerHTML=Object.entries(signals).map(([key,label])=>{
+  const count=filtered.reduce((total,group)=>total+group.signals[key],0);
+  return bar(label,n?count/n*100:0,100,'%')+`<p class="risk-count">${count} de ${n} participações abriram os detalhes.</p>`;
+ }).join('');
+ $('risk-status').textContent=n?`${sum('investigated')} de ${n} participações abriram pelo menos uma pista.`:'Nenhum grupo publicado para os filtros selecionados.';
+ const months=new Map();
+ for(const r of filtered)months.set(r.month,(months.get(r.month)||0)+r.count);
+ $('days').innerHTML='<table><thead><tr><th>Mês</th><th>Participações</th></tr></thead><tbody>'+Array.from(months,([month,count])=>`<tr><td>${month.slice(5)}/${month.slice(0,4)}</td><td>${count}</td></tr>`).join('')+'</tbody></table>';
+ $('export').disabled=!loaded||!n;
+}
+async function load(){
+ status.textContent='Carregando resultados…';
+ $('refresh').disabled=true;
+ $('export').disabled=true;
+ try{
+  const [app,firestore]=await Promise.all([getFirebaseApp(),import('https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js')]);
+  const db=firestore.getFirestore(app);
+  const snapshot=await firestore.getDocs(firestore.collection(db,'resultados_mensais'));
+  records=snapshot.docs.filter(doc=>/^\d{4}-\d{2}$/.test(doc.id)).flatMap(doc=>doc.data().groups.map(group=>({...group,month:doc.id})));
+  records.sort((a,b)=>b.month.localeCompare(a.month)||a.age.localeCompare(b.age));
+  loaded=true;
+  render();
+  status.textContent=records.length?'Resultados agregados carregados.':'Nenhum grupo foi publicado até o momento.';
+ }catch{
+  status.textContent='Não foi possível carregar os resultados agregados. Tente novamente.';
+  if(loaded)render();
+ }finally{$('refresh').disabled=false}
+}
+for(const id of ['age-filter','chart-type','from','to'])$(id).onchange=render;
+$('refresh').onclick=load;
+$('export').onclick=()=>{
+ const header=['mes','faixa_etaria','participacoes','total_acertos_antes','total_acertos_depois','questoes_por_quiz','tempo_total_segundos','interromperam','aceitaram','acertaram_mais','mantiveram','acertaram_menos','investigaram',...Object.keys(signals)];
+ const rows=filtered.map(r=>[r.month,r.age,r.count,r.pre,r.post,3,r.time/1000,r.quit,r.count-r.quit,r.more,r.equal,r.less,r.investigated,...Object.keys(signals).map(key=>r.signals[key])]);
+ const blob=new Blob(['\uFEFF'+[header,...rows].map(row=>row.join(';')).join('\n')],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob),link=document.createElement('a');
+ link.href=url;
+ link.download='resultados-agregados-compras-seguras.csv';
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),0);
+};
 render();
-(async()=>{try{const [app,firestore]=await Promise.all([getFirebaseApp(),import('https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js')]);client={firestore,db:firestore.getFirestore(app)};await load()}catch{status.textContent='Não foi possível conectar ao banco. Recarregue a página.'}})();
+load();

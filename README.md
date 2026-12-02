@@ -1,82 +1,174 @@
 # Compras Seguras
 
-Protótipo educativo em português, HTML/CSS/JavaScript, sem dependências de instalação, backend de dados ou operação financeira. Usa ViaCEP para consulta de endereço e oferece integração opcional com GA4. Versão 1.0.0.
+## Apresentação
 
-## Abrir
+O **Compras Seguras** é um projeto educativo que utiliza uma simulação de compra online para incentivar a identificação de sinais de risco em ofertas na internet. O participante escolhe o percurso completo ou rápido e investiga uma loja fictícia, uma promoção em rede social ou uma mensagem suspeita no WhatsApp.
 
-É necessário Node.js 18 ou mais recente. Abra um terminal nesta pasta e execute:
+A atividade combina perguntas antes e depois da experiência, um guia de segurança e explicações sobre as pistas presentes na simulação. Não há compra, pagamento ou entrega real.
 
-```powershell
-node server.mjs
+**[Acessar o site](https://matheusthurow.github.io/seguran-a-/)** · **[Consultar os resultados gerais](https://matheusthurow.github.io/seguran-a-/resultados.html)**
+
+## Problema abordado
+
+Descontos expressivos, mensagens de urgência e páginas com aparência convincente podem dificultar a avaliação de uma oferta. O projeto propõe um ambiente de prática no qual o participante pode observar esses elementos e exercitar verificações antes de tomar uma decisão.
+
+## Objetivo geral
+
+Promover a educação para compras online mais seguras por meio de uma experiência interativa de investigação e tomada de decisão.
+
+### Objetivos específicos
+
+- Incentivar a comparação de preços e a reflexão diante de mensagens de urgência.
+- Orientar a verificação do endereço da loja, dos dados da empresa e das avaliações.
+- Destacar a importância de conferir as condições de pagamento e o destinatário do Pix.
+- Apresentar produtos automaticamente conforme a faixa etária informada.
+- Comparar o desempenho nos questionários inicial e final.
+- Disponibilizar resultados das participações para análise descritiva da atividade.
+
+## Público e personalização
+
+A atividade foi concebida para participantes de diferentes faixas etárias. A faixa é informada na abertura e determina automaticamente o produto apresentado, sem seleção manual do item.
+
+| Faixa etária | Produto apresentado |
+|---|---|
+| Menores de 18 anos | PlayStation 5 (PS5) |
+| 18 a 29 anos | Fritadeira elétrica (Air Fryer) |
+| 30 a 44 anos | Máquina de lavar |
+| 45 a 59 anos | Geladeira |
+| 60 anos ou mais | Jogo de cama |
+
+O mesmo produto acompanha o participante no anúncio, na loja e no resumo do pedido. Os valores apresentados são definidos para a simulação e não representam uma oferta comercial real.
+
+## Funcionamento da atividade
+
+A experiência está organizada em nove etapas:
+
+1. **Boas-vindas:** apresentação da proposta e informação da faixa etária.
+2. **Questionário inicial:** três perguntas sobre segurança em compras online.
+3. **Guia de segurança:** orientações baseadas em “Pare, confira e compre”.
+4. **Anúncio:** apresentação da oferta correspondente à faixa etária.
+5. **Loja fictícia:** exploração do produto, preço, endereço, empresa, avaliações e condições da oferta.
+6. **Pagamento fictício:** análise do desconto no Pix, da indisponibilidade do cartão e do destinatário.
+7. **Revisão das escolhas:** apresentação das interações registradas e explicações dos sinais de risco.
+8. **Questionário final:** três perguntas para comparação com o desempenho inicial.
+9. **Resultado:** pontuações, respostas explicadas e orientações para compartilhar.
+
+O participante pode desistir por suspeita no anúncio, na loja ou no pagamento e seguir para o encerramento educativo. Também pode consultar dicas durante a investigação.
+
+## Funcionalidades
+
+- Ofertas por faixa etária, com imagens e valores próprios de cada produto.
+- Questionários inicial e final, com três questões cada.
+- Painéis explicativos sobre sete sinais: preço, urgência, endereço da loja, empresa, avaliações, pagamento e destinatário.
+- Consulta de endereço pelo CEP por meio do ViaCEP, com frete e prazo simulados.
+- Registro de interações e tempo de análise com a aba visível.
+- Comparação das pontuações antes e depois da atividade.
+- Cópia e compartilhamento das orientações de segurança.
+- Painel público com indicadores, gráficos de barras ou pizza, filtros por mês e faixa etária e exportação de totais em CSV.
+- Layout responsivo para diferentes tamanhos de tela.
+
+## Tecnologias utilizadas
+
+| Tecnologia | Aplicação no projeto |
+|---|---|
+| HTML5 | Estrutura das páginas |
+| CSS3 | Estilização e layout responsivo |
+| JavaScript com módulos | Navegação, regras de oferta, questionários e interações |
+| Node.js | Servidor local e execução dos testes automatizados |
+| Firebase Authentication | Autenticação anônima para envio das participações |
+| Cloud Firestore | Armazenamento e consulta dos resultados |
+| Firebase Analytics / Google Analytics 4 | Registro de eventos de uso da atividade |
+| ViaCEP | Consulta de endereço a partir do CEP informado |
+| Git e GitHub | Versionamento do código |
+| GitHub Pages e GitHub Actions | Hospedagem e publicação automatizada |
+
+A aplicação usa HTML, CSS e JavaScript sem framework de interface. Os serviços Firebase são carregados por CDN.
+
+## Dados e resultados
+
+A sessão atual é registrada no armazenamento local do navegador. Ao concluir o questionário final, o sistema tenta enviar ao Firestore as respostas, pontuações, decisão, faixa etária, eventos e tempos da atividade. A interface informa o status do envio e permite tentar novamente em caso de falha. As tentativas usam o mesmo identificador para evitar duplicação.
+
+Não são solicitados nome, documento ou dados bancários. O CEP é enviado ao ViaCEP para consulta; o CEP e o endereço consultado não integram o registro de participação enviado ao Firestore.
+
+O percurso rápido guarda a sessão no navegador. O percurso completo usa Firebase Analytics e envia a participação concluída ao Firestore com autenticação anônima. As regras permitem que o cliente consulte apenas o documento do próprio UID para confirmar um reenvio. O painel recebe apenas os totais por faixa etária de meses encerrados, para grupos com pelo menos cinco participações. A versão publicada precisa receber as regras e a função descritas na seção de publicação.
+
+Recarregar a página inicia uma nova sessão; não há retomada automática da sessão anterior. Uma participação cujo envio falhou não é reenviada automaticamente após recarregar.
+
+## Execução local
+
+**Pré-requisito:** Node.js 22, versão utilizada no fluxo de publicação do projeto.
+
+Na pasta do projeto, execute:
+
+```sh
+npm start
 ```
 
-Abra http://localhost:8080 no navegador. Para encerrar o servidor, pressione Ctrl+C. Não abra index.html diretamente: módulos JavaScript precisam de servidor HTTP.
+Acesse **http://localhost:8080/** no navegador. Para encerrar o servidor, pressione `Ctrl+C` no terminal.
 
-Para usar um celular na mesma rede, abra `http://IP-DO-COMPUTADOR:8080`. A rede e o firewall devem permitir esse acesso. O servidor serve arquivos estáticos; não recebe registros dos participantes. Compartilhamento e área de transferência dependem do navegador e de contexto seguro (HTTPS ou localhost). Se não disponíveis, há um campo de texto para cópia manual.
+Não é necessário instalar dependências para iniciar o servidor local. Abra o site por esse endereço, em vez de abrir o arquivo HTML diretamente, pois a aplicação utiliza módulos JavaScript. As integrações externas precisam de conexão com a internet e de configuração válida do Firebase.
 
-## Usar e reiniciar
+## Organização do código
 
-Começar → três perguntas iniciais → guia → anúncio → loja → pagamento fictício → espelho → três perguntas finais → resultado. Desistir por suspeita está disponível no anúncio, na loja e no pagamento e leva ao mesmo encerramento educativo. No resultado, “Praticar novamente” cria outra sessão. Recarregar também inicia uma sessão nova.
-
-Somente a sessão atual é salva sob a chave `compras-seguras-session` do armazenamento local. Não há retomada após recarregar, histórico acumulado. A coleta de métricas centralizadas depende da configuração opcional do GA4. “Apagar registro local” remove o registro salvo. A atividade permanece em memória até recarregar ou reiniciar. Se o armazenamento estiver indisponível, a jornada continua em memória.
-
-## Verificar
-
-```powershell
-node --test tests/model.test.mjs
-node --check js/app.js
+```text
+assets/                 Imagens dos produtos e identidade visual
+css/                    Estilos da atividade e do painel de resultados
+js/
+  app.js                Telas, navegação e interações
+  model.js              Questionários, sinais de risco e modelo da sessão
+  offers.js             Produtos e preços por faixa etária
+  storage.js            Envio das participações ao Firestore
+  results.js            Indicadores, filtros, gráficos e exportação
+  firebase-app.js       Inicialização do Firebase
+  analytics.js          Registro de eventos de uso
+  analytics-config.js   Configuração da integração Firebase
+index.html              Página principal da atividade
+resultados.html         Painel de resultados gerais
+server.mjs              Servidor para execução local
+firestore.rules         Regras de acesso ao banco
+tests/                 Testes automatizados
+.github/workflows/      Publicação no GitHub Pages
 ```
 
-Consulte `docs/validacao.md` para evidências e pendências. Testes do modelo não substituem avaliação visual, navegação por teclado, Android, iPhone ou piloto. Nenhuma conformidade global de acessibilidade é declarada.
+Os arquivos de Supabase mantidos no repositório pertencem a uma integração anterior. O envio atual das participações utiliza Firestore.
 
-## Arquivos
+## Verificação e limites da avaliação
 
-- `index.html`, `css/main.css`: estrutura, componentes e layout responsivo.
-- `js/model.js`: conteúdo, quizzes, eventos únicos e relógio de análise.
-- `js/app.js`: nove telas, painéis modais, feedback e compartilhamento.
-- `assets/fritadeira.svg`: ilustração local do produto fictício.
-- `tests/model.test.mjs`: testes de lógica com relógio controlado.
-- `docs/roteiro.md`: conteúdo, estados e roteiro da oficina.
-- `docs/validacao.md`: registro dos testes, escopo das evidências e limitações.
+Para executar a suíte de testes:
 
-A atividade usa um guia textual. O GA4 é opcional; consulte as instruções abaixo.
+```sh
+npm test
+```
 
-## Google Analytics 4 e armazenamento
+Os testes cobrem a pontuação dos questionários, o registro dos eventos, a contagem de tempo, a seleção de produtos por faixa etária e a consistência das informações renderizadas. Eles não substituem testes de usabilidade com participantes e inspeção visual em diferentes dispositivos.
 
-O localStorage usa a chave compras-seguras-session e guarda a sessão atual (respostas, notas, eventos e tempo). Esses dados ficam no navegador, não na pasta do projeto nem no Git. O CEP e o endereço ficam em memória; o CEP é enviado ao ViaCEP para consultar o endereço.
+A comparação entre os questionários descreve o desempenho imediato na sessão. Uma melhora de pontuação não comprova retenção posterior ou eficácia educativa de longo prazo. Da mesma forma, abrir uma pista ou permanecer mais tempo na loja não comprova que o participante reconheceu um risco.
 
-Para ativar GA4, preencha measurementId em js/analytics-config.js com o ID G-XXXXXXXXXX do fluxo Web. Sem ID, nenhum script do Analytics é carregado. O ID é público e pode entrar no Git; nunca coloque credenciais ou API secrets no frontend.
+O painel pode conter participações de demonstração e teste. Seus indicadores devem ser interpretados considerando essa possibilidade e a ausência de controle experimental.
 
-A integração envia activity_step e os eventos do modelo, com etapa, duração e pontuação dos questionários. Não envia CEP, endereço, respostas individuais ou ID interno da sessão. A confirmação fictícia usa aceitou_pix_suspeito, não purchase.
+## Possibilidades de continuidade
 
-No GA4, valide em Tempo real ou DebugView (debug: true na configuração durante o teste; desative depois). Cadastre dimensões/métricas personalizadas para activity_stage, quiz_score e analysis_ms se precisar usá-las nos relatórios. Desative a coleta automática de interações com formulários na medição otimizada do fluxo para evitar coletar informações dos campos.
+- Realizar uma aplicação piloto com participantes e registrar dificuldades de uso.
+- Avaliar a compreensão das perguntas e das explicações apresentadas.
+- Ampliar a verificação de acessibilidade e compatibilidade entre dispositivos.
+- Separar participações de teste de uma futura coleta acadêmica.
+- Avaliar o aprendizado em outro momento, além da comparação imediata.
 
-GA4 serve para métricas agregadas; não é um backup completo dos registros individuais. Bloqueadores e falhas de rede podem impedir o envio.
+## Mensagem central
 
-## Git
+**PARE:** diante de preços muito baixos e pressão para decidir.
+**CONFIRA:** endereço oficial, empresa, reputação e destinatário do pagamento.
+**COMPRE:** somente depois de verificar; se houver suspeita, interrompa.
 
-Versione os arquivos do projeto; não há dados de participantes nesses arquivos. O .gitignore exclui logs, dependências e arquivos de ambiente. Para publicar, crie um repositório e configure seu remoto; salvar no Git não hospeda o site.
 
-## Supabase
+## Publicação do painel agregado
 
-Esta aplicação usa a API REST, sem Next.js ou middleware. A configuração pública está em js/supabase-config.js. Execute supabase/setup.sql uma vez no SQL Editor do projeto para criar participacoes e sua política de acesso. Visitantes podem apenas inserir; não ler, alterar ou apagar resultados. A chave pública não permite executar esse SQL.
+A função `publicarResultados` usa o Firebase Admin SDK e roda diariamente às 6h no horário de São Paulo. Ela inclui registros históricos do percurso completo e publica cada mês encerrado uma única vez. O painel e o CSV usam os mesmos grupos publicados.
 
-O envio ocorre ao responder o questionário final. A tela mostra sucesso ou falha e permite tentar novamente, mantendo o mesmo ID para evitar duplicação. Sem envio concluído, o registro permanece no armazenamento local da sessão; não há reenvio automático após recarregar. Participações incompletas não são enviadas.
+Com o Firebase CLI autenticado no projeto certo e o plano Blaze já configurado, publique primeiro as regras e a função. Aplique a nova versão do site depois que a coleção agregada estiver disponível. Para a primeira carga histórica, execute manualmente o job dessa função no Cloud Scheduler ou aguarde a próxima execução programada.
 
-Em Table Editor → participacoes você poderá consultar e exportar os resultados. CEP e endereço não são enviados. A coleta pública permite envios fabricados por terceiros; antes de uma aplicação pública em grande escala, acrescente validação e proteção contra abuso no servidor.
+```sh
+firebase deploy --only firestore:rules,functions --project seguranca-7ff7c
+```
 
-## Firebase Analytics (integração atual)
-
-A coleta usa o SDK Web oficial Firebase 13.0.0 por CDN e o aplicativo seguranca-7ff7c, com measurementId G-FC1CQG0DDJ. Essa configuração substitui a tag anterior G-F0ENF5WQP6. Os eventos da atividade continuam iguais; o Supabase não foi alterado. A configuração fica em js/analytics-config.js. As instruções anteriores sobre preencher measurementId diretamente em analyticsConfig foram substituídas pelo objeto firebaseConfig.
-
-Confira os dados no projeto Firebase correto, na seção Analytics, ou na propriedade GA4 vinculada a ele. O envio HTTP bem-sucedido não confirma a exibição nos relatórios; essa confirmação requer acesso ao painel.
-
-## Firestore (armazenamento atual)
-
-O envio agora usa Firebase Authentication anônimo e Cloud Firestore. Publique firestore.rules na aba Regras do Firestore antes de ativar o site. Documentos ficam na coleção participacoes, com ID uid_sessao, e incluem respostas, notas, eventos e tempo, sem CEP/endereço. Cada usuário pode criar e consultar apenas documentos do próprio UID; listagem, edição e exclusão são negadas. O painel administrativo permite ao responsável consultar os dados. Transações evitam documentos duplicados em novas tentativas.
-
-O Supabase não recebe novas participações após essa atualização. Os registros antigos permanecem lá; não houve migração ou exclusão. As seções anteriores de Supabase são históricas.
-
-## Painel de resultados
-
-Acesse resultados.html, sem login. Publique firestore.rules atualizado no console do Firebase para liberar a leitura pública das participações. A leitura dos registros será pública; criação continua vinculada ao usuário anônimo e edição/exclusão continuam bloqueadas. O painel mostra médias, decisões, sinais, evolução e tempo, com filtros por data e CSV. Inclui registros de teste; resultados antigos do Supabase não foram importados.
+Após a publicação, abra o painel em uma janela sem login, confira os filtros e o CSV e verifique que a consulta direta a `participacoes` retorna acesso negado. Em um projeto de teste, use o percurso completo para confirmar gravação e reenvio sem duplicidade.
