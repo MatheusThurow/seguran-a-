@@ -29,6 +29,8 @@ jobs:
           mkdir -p _site
           cp index.html resultados.html _site/
           cp -r css js assets _site/
+          mkdir -p _site/functions
+          cp functions/aggregate.js _site/functions/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v4
         with:

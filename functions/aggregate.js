@@ -5,7 +5,7 @@ const calendar=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo',yea
 export function monthOf(date){
  return calendar.format(date);
 }
-export function aggregate(records,currentMonth){
+export function aggregate(records,currentMonth,{includeCurrentMonth=false,minimumGroupSize=5}={}){
  const months=new Map();
  for(const record of records){
   const {created_at:timestamp,events,pre_score:pre,post_score:post,analysis_ms:time,outcome}=record;
@@ -14,7 +14,7 @@ export function aggregate(records,currentMonth){
    ![0,1,2,3].includes(pre)||![0,1,2,3].includes(post)||
    !Number.isFinite(time)||time<0||!['purchase','quit'].includes(outcome))continue;
   const month=monthOf(date);
-  if(month>=currentMonth)continue;
+  if(month>currentMonth||(!includeCurrentMonth&&month===currentMonth))continue;
   const reported=events.find(event=>event?.name==='faixa_etaria')?.age_group;
   const age=ages.includes(reported)?reported:'not_informed';
   if(!months.has(month))months.set(month,new Map());
@@ -33,6 +33,6 @@ export function aggregate(records,currentMonth){
   for(const key of opened)group.signals[key]++;
  }
  return new Map([...months].map(([month,groups])=>[
-  month,{groups:[...groups.values()].filter(group=>group.count>=5)}
+  month,{groups:[...groups.values()].filter(group=>group.count>=minimumGroupSize)}
  ]));
 }

@@ -63,6 +63,8 @@ test('publicação omite meses abertos e grupos pequenos sem divulgar dados indi
  const record={...participation(session.data),created_at:{toDate:()=>new Date('2026-11-01T02:59:00Z')}};
  const rows=Array.from({length:5},()=>record);
  assert.equal(aggregate(rows,'2026-10').size,0);
+ const [live]=aggregate([record],'2026-10',{includeCurrentMonth:true,minimumGroupSize:1}).get('2026-10').groups;
+ assert.equal(live.count,1);
  assert.deepEqual(aggregate(rows.slice(1),'2026-11').get('2026-10').groups,[]);
  const [group]=aggregate(rows,'2026-11').get('2026-10').groups;
  assert.equal(group.age,'60_plus');

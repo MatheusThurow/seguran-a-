@@ -90,7 +90,7 @@ A sessão atual é registrada no armazenamento local do navegador. Ao concluir o
 
 Não são solicitados nome, documento ou dados bancários. O CEP é enviado ao ViaCEP para consulta; o CEP e o endereço consultado não integram o registro de participação enviado ao Firestore.
 
-O percurso rápido guarda a sessão no navegador. O percurso completo usa Firebase Analytics e envia a participação concluída ao Firestore com autenticação anônima. As regras permitem que o cliente consulte apenas o documento do próprio UID para confirmar um reenvio. O painel recebe apenas os totais por faixa etária de meses encerrados, para grupos com pelo menos cinco participações. A versão publicada precisa receber as regras e a função descritas na seção de publicação.
+O percurso rápido guarda a sessão no navegador. O percurso completo usa Firebase Analytics e envia a participação concluída ao Firestore com autenticação anônima. O painel público mostra totais por faixa etária de meses encerrados para grupos com pelo menos cinco participações. A área administrativa usa e-mail e senha com uma conta autorizada pelo UID em `administradores`. Ela atualiza os gráficos enquanto estiver aberta e inclui o mês atual. No plano Spark, os totais públicos são publicados manualmente.
 
 Recarregar a página inicia uma nova sessão; não há retomada automática da sessão anterior. Uma participação cujo envio falhou não é reenviada automaticamente após recarregar.
 

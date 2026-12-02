@@ -1,10 +1,13 @@
 import {getFirebaseApp} from './firebase-app.js';
+import {connectAdmin} from './results-admin.js';
 
 const $=id=>document.getElementById(id);
 const status=$('status');
 const number=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:2});
 const signals={preco:'Preço',urgencia:'Urgência',url:'Endereço',empresa:'Identidade da empresa',avaliacoes:'Avaliações',pagamento:'Pagamento',destinatario:'Destinatário'};
-let records=[],filtered=[],loaded=false;
+let records=[],filtered=[],loaded=false,adminActive=false;
+const publicDescription=$('results-description').textContent;
+const sorted=rows=>rows.sort((a,b)=>b.month.localeCompare(a.month)||a.age.localeCompare(b.age));
 
 function bar(label,value,max,suffix=''){
  return `<div class="bar-row"><div class="bar-head"><span>${label}</span><strong>${number(value)}${suffix}</strong></div><div class="track"><div class="fill" style="width:${Math.max(0,Math.min(100,value/max*100))}%"></div></div></div>`;
@@ -54,12 +57,14 @@ async function load(){
   const [app,firestore]=await Promise.all([getFirebaseApp(),import('https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js')]);
   const db=firestore.getFirestore(app);
   const snapshot=await firestore.getDocs(firestore.collection(db,'resultados_mensais'));
+  if(adminActive)return;
   records=snapshot.docs.filter(doc=>/^\d{4}-\d{2}$/.test(doc.id)).flatMap(doc=>doc.data().groups.map(group=>({...group,month:doc.id})));
-  records.sort((a,b)=>b.month.localeCompare(a.month)||a.age.localeCompare(b.age));
+  sorted(records);
   loaded=true;
   render();
   status.textContent=records.length?'Resultados agregados carregados.':'Nenhum grupo foi publicado até o momento.';
  }catch{
+  if(adminActive)return;
   status.textContent='Não foi possível carregar os resultados agregados. Tente novamente.';
   if(loaded)render();
  }finally{$('refresh').disabled=false}
@@ -72,9 +77,29 @@ $('export').onclick=()=>{
  const blob=new Blob(['\uFEFF'+[header,...rows].map(row=>row.join(';')).join('\n')],{type:'text/csv;charset=utf-8'});
  const url=URL.createObjectURL(blob),link=document.createElement('a');
  link.href=url;
- link.download='resultados-agregados-compras-seguras.csv';
+ link.download=adminActive?'resultados-administrativos-compras-seguras.csv':'resultados-agregados-compras-seguras.csv';
  link.click();
  setTimeout(()=>URL.revokeObjectURL(url),0);
 };
+function adminView(active){
+ adminActive=active;
+ $('results-title').textContent=active?'Resultados administrativos':'Resultados gerais';
+ $('results-description').textContent=active?'Totais atualizados do percurso completo, incluindo o mês atual e grupos pequenos.':publicDescription;
+ $('refresh').hidden=active;
+}
+connectAdmin(rows=>{
+ adminView(true);
+ records=sorted(rows);
+ loaded=true;
+ status.textContent='';
+ render();
+},()=>{
+ if(!adminActive)return;
+ adminView(false);
+ loaded=false;
+ records=[];
+ render();
+ load();
+});
 render();
 load();
